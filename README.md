@@ -8,3 +8,5 @@ Expense tracker built with Flask and SQLite.
     venv/bin/python -m pytest
 
 The first run creates a demo account; its sign-in details are in `seed_db()` in `database/db.py`.
+
+Built on a course-style Flask starter (landing, sign-in and register pages, and styles). I added the database, accounts, expense management, summary, date filter and tests with help from Claude Code.
