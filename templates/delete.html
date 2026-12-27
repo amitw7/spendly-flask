@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delete expense — Spendly{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Delete this expense?</h1>
+            <p class="auth-subtitle">{{ expense.category }} · {{ expense.amount|rupees }} · {{ expense.date }}</p>
+        </div>
+        <form method="post">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-submit">Delete</button>
+        </form>
+        <p class="auth-switch"><a href="{{ url_for('profile') }}">Cancel</a></p>
+    </div>
+</section>
+{% endblock %}

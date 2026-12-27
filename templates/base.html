@@ -19,8 +19,16 @@
                 <span class="brand-name">Spendly</span>
             </a>
             <div class="nav-links">
+                {% if g.user %}
+                <a href="{{ url_for('profile') }}" class="nav-keep">My expenses</a>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                    <button class="link-button">Sign out</button>
+                </form>
+                {% else %}
                 <a href="{{ url_for('login') }}">Sign in</a>
                 <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
+                {% endif %}
             </div>
         </div>
     </nav>

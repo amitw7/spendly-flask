@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}My expenses — Spendly{% endblock %}
+{% block content %}
+<section class="dash">
+    <div class="dash-head">
+        <div>
+            <h1 class="auth-title">Hello, {{ g.user.name }}</h1>
+            <p class="auth-subtitle">{{ g.user.email }}</p>
+        </div>
+        <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
+    </div>
+
+    <form class="filters" method="get">
+        <label>From <input type="date" name="from" value="{{ start }}" class="form-input"></label>
+        <label>To <input type="date" name="to" value="{{ end }}" class="form-input"></label>
+        <button class="btn-primary">Filter</button>
+        <a href="{{ url_for('profile') }}" class="btn-ghost">Clear</a>
+    </form>
+
+    <div class="auth-card">
+        <div class="mock-card-header">
+            <span class="mock-label">Total spent</span>
+            <span class="mock-total">{{ total|rupees }}</span>
+        </div>
+        <div class="mock-bars">
+            {% for row in breakdown %}
+            <div class="bar-row">
+                <span class="mock-cat">{{ row.category }}</span>
+                <div class="mock-bar-track"><div class="mock-bar" style="width: {{ (row.amount * 100 / total)|round(1) }}%"></div></div>
+                <span class="mock-amt">{{ row.amount|rupees }}</span>
+            </div>
+            {% else %}
+            <p class="auth-subtitle">Nothing to show for this period.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if expenses %}
+    <div class="table-wrap">
+        <table class="expense-table">
+            <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+            <tbody>
+                {% for e in expenses %}
+                <tr>
+                    <td>{{ e.date }}</td>
+                    <td>{{ e.category }}</td>
+                    <td>{{ e.description }}</td>
+                    <td class="num">{{ e.amount|rupees }}</td>
+                    <td class="row-actions">
+                        <a href="{{ url_for('edit_expense', id=e.id) }}">Edit</a>
+                        <a href="{{ url_for('delete_expense', id=e.id) }}" class="danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
